@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- net8.0 is the enterprise-safe LTS floor. The MCP SDK targets netstandard2.0,
+         so net8.0/net9.0/net10.0 all work. Bump <TargetFramework> to net10.0 once your
+         build agents and base images are on the .NET 10 SDK. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>CaseTriage.McpServer</RootNamespace>
+    <AssemblyName>CaseTriage.McpServer</AssemblyName>
+    <!-- Surface XML-doc descriptions to MCP tool/parameter metadata automatically. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Streamable HTTP transport + [McpServerTool] discovery for ASP.NET Core. -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.4.0" />
+    <!-- Entra ID (OAuth 2.0 / JWT bearer) auth path for production. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/*.user
+README.md
+deploy/
+test/
+.vs/
+.vs/
